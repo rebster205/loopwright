@@ -63,6 +63,15 @@ Optional environment variables:
 
 The key stays on the server. The browser only talks to `/api/chat`.
 
+## Benchmark
+
+`bench/prompts.json` holds 20 small-app requests that are never used for prompt tuning. `bench/run.mjs` runs each one through the real UI on every engine you name, then records pass/fail, the number of fixes, time-to-green, model calls and tokens. It writes `bench/results/<timestamp>.json` and a summary table. Failed runs are recorded too.
+
+```bash
+FIREWORKS_API_KEY=fw_... npm start &
+node bench/run.mjs hybrid,auto,standard
+```
+
 ## Files
 
 * `server.js`: static server and a proxy to the Fireworks OpenAI-compatible Chat Completions API. It reports the served model, the token usage and the latency for each call.

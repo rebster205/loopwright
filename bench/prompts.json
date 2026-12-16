@@ -1,0 +1,22 @@
+[
+  "A bill splitter with tip buttons that never shows NaN",
+  "A pomodoro timer with start, pause, reset and a session counter",
+  "A unit converter for cooking: cups, tablespoons, and grams of flour and sugar",
+  "A password strength meter that explains exactly what to fix",
+  "A habit tracker grid for 7 habits over 30 days with streak counts",
+  "A loan payment calculator with amortization table for the first 12 months",
+  "A todo list with add, complete, delete, filter (all/active/done) and a remaining count",
+  "A BMI calculator that switches between metric and imperial units",
+  "A countdown to a date the user picks, showing days, hours, minutes",
+  "A markdown-lite previewer: bold, italics, headings and bullet lists",
+  "A dice roller for 1-6 dice of any common type (d4-d20) with a total and roll history",
+  "A grade calculator: add assignments with weights and scores, show the weighted average and letter grade",
+  "A random team picker: paste names, choose number of teams, get balanced teams",
+  "A color contrast checker that shows the WCAG ratio and AA/AAA pass or fail",
+  "A tip-of-the-tongue word guesser game: guess a hidden 5-letter word with per-letter feedback",
+  "A JSON formatter and validator that shows the line of the first error",
+  "A recipe scaler: enter ingredients with amounts and scale by servings",
+  "A stopwatch with lap times, fastest and slowest lap highlighted",
+  "A savings goal tracker: goal, deposits list, progress bar and months to goal at current rate",
+  "A time zone meeting planner for three cities showing overlapping working hours"
+]

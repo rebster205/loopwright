@@ -125,6 +125,7 @@ async function build() {
     await loopUntilGreen();
   } catch (e) {
     addStep("error", "bad", String(e.message || e));
+    window.__lwResult = { green: false, error: String(e.message || e) };
   } finally {
     setBusy(false);
   }
@@ -153,6 +154,20 @@ async function loopUntilGreen() {
     addStep("stopped", "bad", `Still failing after ${MAX_FIXES} fixes. Try a change request or another engine.`);
   }
   recordRun(r.green ? total : null);
+  // Exposed for the benchmark runner (bench/run.mjs).
+  const calls = state.steps.filter((s) => !s.local);
+  window.__lwResult = {
+    green: r.green,
+    ms: total,
+    fixes: state.fixes,
+    calls: calls.length,
+    modelMs: calls.reduce((a, s) => a + s.ms, 0),
+    tokensIn: calls.reduce((a, s) => a + (s.usage.prompt_tokens || 0), 0),
+    tokensOut: calls.reduce((a, s) => a + (s.usage.completion_tokens || 0), 0),
+    models: [...new Set(calls.map((s) => shortModel(s.model)))],
+    checks: (r.results || []).map((x) => ({ name: x.name, pass: x.pass, why: x.why })),
+    title: state.plan?.title || "",
+  };
   $("#changePanel").hidden = false;
 }
 
@@ -331,4 +346,9 @@ for (const ex of EXAMPLES) {
   const b = $("#modeBadge");
   b.className = "badge " + CFG.mode;
   b.textContent = CFG.mode === "live" ? "Live · Fireworks Nexus" : "Demo mode · scripted replies";
+  // ?engine=hybrid&prompt=...&autorun=1 lets the benchmark drive the real UI.
+  const q = new URLSearchParams(location.search);
+  if (q.get("engine") && ENGINES[q.get("engine")]) $("#engine").value = q.get("engine");
+  if (q.get("prompt")) $("#prompt").value = q.get("prompt");
+  if (q.get("autorun") === "1") build();
 })();
