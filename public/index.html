@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loopwright: prompt to a working, self-tested app</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="favicon.svg" alt="" width="26" height="26"><span>Loopwright</span></div>
+  <p class="tag">Plan, build, test, fix. Every step routed by Fireworks Nexus.</p>
+  <div class="hdr-right">
+    <label class="engine">Engine
+      <select id="engine"></select>
+    </label>
+    <span id="modeBadge" class="badge">…</span>
+  </div>
+</header>
+
+<main>
+  <section class="col left">
+    <div class="panel">
+      <h2>1. Describe a small tool</h2>
+      <textarea id="prompt" rows="5" placeholder="e.g. A bill splitter with tip buttons that never shows NaN"></textarea>
+      <div class="chips" id="examples"></div>
+      <button id="buildBtn" class="primary">Build it</button>
+    </div>
+    <div class="panel" id="changePanel" hidden>
+      <h2>2. Try it, then ask for a change</h2>
+      <textarea id="change" rows="3" placeholder="e.g. Add a round-up toggle so each share is a whole dollar"></textarea>
+      <button id="changeBtn">Apply change</button>
+    </div>
+    <div class="panel">
+      <h2>Runs</h2>
+      <table id="scoreboard"><thead><tr><th>Engine</th><th>Green in</th><th>Calls</th><th>Fixes</th><th>Models</th></tr></thead><tbody></tbody></table>
+      <p class="hint">Run the same prompt with a different engine to compare.</p>
+    </div>
+  </section>
+
+  <section class="col mid">
+    <div class="tabs">
+      <button class="tab active" data-tab="preview">Preview</button>
+      <button class="tab" data-tab="checks">Checks <span id="checkCount"></span></button>
+      <button class="tab" data-tab="code">Code</button>
+      <span class="spacer"></span>
+      <button id="openBtn" class="ghost" disabled>Open</button>
+      <button id="dlBtn" class="ghost" disabled>Download</button>
+    </div>
+    <div class="view" id="view-preview"><iframe id="preview" title="App preview" sandbox="allow-scripts allow-forms allow-modals"></iframe><div id="empty" class="empty">Your app appears here, already tested.</div></div>
+    <div class="view" id="view-checks" hidden><ul id="checks"></ul></div>
+    <div class="view" id="view-code" hidden><pre id="code"></pre></div>
+  </section>
+
+  <section class="col right">
+    <div class="panel grow">
+      <h2>Loop timeline</h2>
+      <div id="stats" class="stats"></div>
+      <ol id="timeline"></ol>
+    </div>
+  </section>
+</main>
+<iframe id="testbed" title="Test runner" sandbox="allow-scripts allow-forms" hidden></iframe>
+<script type="module" src="app.js"></script>
+</body>
+</html>
