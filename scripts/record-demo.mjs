@@ -35,10 +35,10 @@ const tab = (name) => page.click(`.tab[data-tab="${name}"]`);
 await page.goto(URL_BASE);
 await page.waitForFunction(() => document.querySelector("#modeBadge")?.textContent.trim() !== "…");
 await caption("Loopwright: describe a small tool, get it back working, with proof.", 4000);
-await caption("Live on Fireworks Nexus. Nexus Auto plans; an Ultra-fast model builds and fixes.", 4000);
+await caption("Live on Fireworks Nexus, open-weight models only. Nexus Auto picks the model for every step.", 4000);
 
-// 1. First build, Hybrid
-await page.selectOption("#engine", "hybrid");
+// 1. First build, default engine (Nexus Auto)
+await page.selectOption("#engine", "auto");
 await page.click('#examples >> text="Bill splitter"');
 await wait(800);
 await caption("Build: \"A bill splitter with tip buttons that never shows NaN\"", 2500);
@@ -84,7 +84,7 @@ await caption("The Runs table compares time-to-green, model calls, fixes and mod
 // 5. Close
 await tab("code");
 await caption("One self-contained HTML file. Open it or download it.", 4000);
-await caption("Nexus Auto plans, Ultra-fast loops, and the sandbox proves it.", 4500);
+await caption("Benchmark: Nexus Auto 19/20, 2.5x faster to green than the Standard baseline.", 4500);
 await caption("", 500);
 
 const video = page.video();

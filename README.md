@@ -12,6 +12,23 @@ Code that a model writes in one shot often looks right but breaks on the first e
 
 Loopwright makes that loop visible and puts it in anyone's hands. It doesn't need an IDE or a terminal.
 
+## Results (live, Dec 20, 2026, open-weight models only)
+
+20 held-out prompts per engine, run through the real UI by `bench/run.mjs`. Failures are kept in `bench/results/`.
+
+| Engine | Pass rate | First-try pass | Median time to green | Median output tok/s |
+|---|---|---|---|---|
+| **Nexus Auto for every step (default)** | **19/20** | **13/20** | **5.9s** | **1377** |
+| Hybrid: Nexus Auto plans, Ultra-fast loops (after tuning) | 16/20 | 13/20 | 10.7s | 625 |
+| Hybrid, first live run | 13/20 | 9/20 | 10.8s | 673 |
+| Standard baseline (`glm-latest` → glm-5p3) | 17/20 | 10/20 | 15.0s | 259 |
+
+Nexus Auto everywhere passed more prompts than the Standard baseline and reached green **2.5× faster**, with about 5× the output speed. Hybrid was the original design. After a tuning pass it went from 13/20 to 16/20, and it is still an option in the engine menu, but the numbers made Nexus Auto the default. In the tuned Hybrid run, one prompt hit the Nexus plan's 5-hour usage cap and one timed out; both count as failures.
+
+## How it was built
+
+Development ran through **Fireworks Nexus**: an OpenCode coding agent connected with `nexus opencode` to Nexus Auto, with routing limited to Fireworks-hosted open-weight models (`nexus auto --providers fireworks`). The agent ran the live benchmark, read the failures and made the fixes in the git history: disabling hidden reasoning tokens on loop calls, larger token budgets, stricter planner rules for checks, tolerant JSON parsing with one plan retry, low reasoning effort for the fixer, and one retry on network or 5xx errors.
+
 ## How it works
 
 ```
@@ -69,7 +86,7 @@ The key stays on the server. The browser only talks to `/api/chat`.
 
 ```bash
 FIREWORKS_API_KEY=fw_... npm start &
-node bench/run.mjs hybrid,auto,standard
+node bench/run.mjs auto,hybrid,standard 20
 ```
 
 ## Files

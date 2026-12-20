@@ -362,14 +362,14 @@ for (const ex of EXAMPLES) {
 (async () => {
   CFG = await fetch("/api/config").then((r) => r.json()).catch(() => CFG);
   ENGINES = {
-    hybrid: { label: "Hybrid", models: { plan: CFG.auto, loop: CFG.ultra } },
     auto: { label: "Nexus Auto", models: { plan: CFG.auto, loop: CFG.auto } },
+    hybrid: { label: "Hybrid", models: { plan: CFG.auto, loop: CFG.ultra } },
     ultra: { label: "Ultra-fast", models: { plan: CFG.ultra, loop: CFG.ultra } },
     standard: { label: "Standard", models: { plan: CFG.standard, loop: CFG.standard } },
   };
   const labels = {
+    auto: "Nexus Auto for every step (default)",
     hybrid: "Hybrid: Nexus Auto plans, Ultra-fast loops",
-    auto: "Nexus Auto for every step",
     ultra: "Ultra-fast for every step",
     standard: `Standard (${shortModel(CFG.standard)}) baseline`,
   };
