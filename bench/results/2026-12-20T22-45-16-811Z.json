@@ -1,0 +1,50 @@
+[
+  {
+    "engine": "auto",
+    "i": 0,
+    "prompt": "A bill splitter with tip buttons that never shows NaN",
+    "green": true,
+    "ms": 4579,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 4199,
+    "tokensIn": 1815,
+    "tokensOut": 5039,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "all contract elements exist",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "preset tip button computes correct split",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "custom tip input updates outputs",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "empty bill shows zero outputs and empty status",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "zero people is invalid but never NaN",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "reset restores defaults",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "TipSplit — Bill Splitter That Never Shows NaN"
+  }
+]

@@ -1,0 +1,136 @@
+[
+  {
+    "engine": "auto",
+    "i": 0,
+    "prompt": "A bill splitter with tip buttons that never shows NaN",
+    "green": true,
+    "ms": 4412,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 4114,
+    "tokensIn": 1802,
+    "tokensOut": 5262,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "defaults render clean currency with no NaN",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "preset tip button computes tip, total, and per-person",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "custom tip overrides preset and splits across people",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "zero people and blank bill never produce NaN or Infinity",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "reset restores defaults",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "TipSplit — Bill Splitter That Never Shows NaN"
+  },
+  {
+    "engine": "auto",
+    "i": 1,
+    "prompt": "A pomodoro timer with start, pause, reset and a session counter",
+    "green": true,
+    "ms": 6013,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 3708,
+    "tokensIn": 1500,
+    "tokensOut": 4752,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "initial state shows 25:00, idle status, and zero sessions",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "start sets status to running and pause sets it to paused",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "reset restores the configured duration and idle status",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "completing a tiny session increments the session counter and sets status to done",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "timer output never shows NaN, Infinity, or undefined",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Pomodoro Timer"
+  },
+  {
+    "engine": "auto",
+    "i": 2,
+    "prompt": "A unit converter for cooking: cups, tablespoons, and grams of flour and sugar",
+    "green": true,
+    "ms": 8650,
+    "fixes": 1,
+    "calls": 3,
+    "modelMs": 7466,
+    "tokensIn": 6160,
+    "tokensOut": 9214,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "default conversion flour cup to g",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "sugar tbsp to g",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "swap flips units and reconverts",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "empty amount shows error state",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "zero and negative amounts rejected",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "reference table and no NaN in outputs",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Kitchen Scale — Cooking Unit Converter"
+  }
+]

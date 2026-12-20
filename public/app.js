@@ -53,7 +53,7 @@ async function chat(step, messages) {
       res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ step, model, messages, max_tokens: step === "plan" ? 8000 : 16000, reasoning_effort: step === "fix" ? "low" : undefined }),
+        body: JSON.stringify({ step, model, messages, max_tokens: step === "plan" ? 8000 : 16000, reasoning_effort: step === "fix" && model !== "auto" ? "low" : undefined }),
       });
       data = await res.json().catch(() => ({}));
     } catch (e) {
