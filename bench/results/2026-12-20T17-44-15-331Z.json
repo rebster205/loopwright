@@ -1,0 +1,65 @@
+[
+  {
+    "engine": "hybrid",
+    "i": 0,
+    "prompt": "A bill splitter with tip buttons that never shows NaN",
+    "green": true,
+    "ms": 16893,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 16365,
+    "tokensIn": 1898,
+    "tokensOut": 9874,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "all contract elements and at least three tip preset buttons exist",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "empty bill and empty people show $0.00 and no NaN anywhere",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "bill 100 with 20% preset gives $20.00 tip, $120.00 total, $120.00 per person",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "splitting the same $120 total among 4 people gives $30.00 each",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "custom tip 12.5% on bill 200 split 2 ways gives $25.00 tip, $225.00 total, $112.50 each",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "negative bill and zero people clamp to $0.00 with no NaN or Infinity",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "TipSplit — a bill splitter that never shows NaN"
+  },
+  {
+    "engine": "hybrid",
+    "i": 1,
+    "prompt": "A pomodoro timer with start, pause, reset and a session counter",
+    "green": false,
+    "error": "Cannot read properties of null (reading 'checks')"
+  },
+  {
+    "engine": "hybrid",
+    "i": 2,
+    "prompt": "A unit converter for cooking: cups, tablespoons, and grams of flour and sugar",
+    "green": false,
+    "error": "Cannot read properties of null (reading 'checks')"
+  }
+]

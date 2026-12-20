@@ -1,0 +1,60 @@
+[
+  {
+    "engine": "hybrid",
+    "i": 0,
+    "prompt": "A bill splitter with tip buttons that never shows NaN",
+    "green": false,
+    "error": "Cannot read properties of null (reading 'checks')"
+  },
+  {
+    "engine": "hybrid",
+    "i": 1,
+    "prompt": "A pomodoro timer with start, pause, reset and a session counter",
+    "green": false,
+    "error": "Cannot read properties of null (reading 'checks')"
+  },
+  {
+    "engine": "hybrid",
+    "i": 2,
+    "prompt": "A unit converter for cooking: cups, tablespoons, and grams of flour and sugar",
+    "green": true,
+    "ms": 25276,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 24560,
+    "tokensIn": 1347,
+    "tokensOut": 9245,
+    "models": [
+      "glm-5p3",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "Converts 1 cup flour to grams",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "Converts 1 cup sugar to grams (different density)",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "Converts 32 grams flour to tablespoons",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "Swap button exchanges units",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "Empty input shows error, not a number",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Cooking Unit Converter"
+  }
+]

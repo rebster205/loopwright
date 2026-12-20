@@ -1,0 +1,144 @@
+[
+  {
+    "engine": "hybrid",
+    "i": 0,
+    "prompt": "A bill splitter with tip buttons that never shows NaN",
+    "green": false,
+    "ms": 22579,
+    "fixes": 3,
+    "calls": 5,
+    "modelMs": 20814,
+    "tokensIn": 10951,
+    "tokensOut": 12768,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "defaults render clean currency, never NaN",
+        "pass": false,
+        "why": "returned false"
+      },
+      {
+        "name": "bill + 15% tip + 2 people computes correctly",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "preset tip buttons switch active percentage",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "custom tip overrides preset and recalculates",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "empty bill and zero people never produce NaN",
+        "pass": false,
+        "why": "returned false"
+      },
+      {
+        "name": "people stepper clamps at 1 and reset restores defaults",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "TipSplit — Bill Splitter That Never Shows NaN"
+  },
+  {
+    "engine": "hybrid",
+    "i": 1,
+    "prompt": "A pomodoro timer with start, pause, reset and a session counter",
+    "green": false,
+    "ms": 27813,
+    "fixes": 3,
+    "calls": 5,
+    "modelMs": 18272,
+    "tokensIn": 8614,
+    "tokensOut": 9599,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "initial state shows 25:00, zero sessions, idle status",
+        "pass": false,
+        "why": "returned false"
+      },
+      {
+        "name": "start begins countdown and status becomes running",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "pause freezes the countdown",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "reset returns timer to 25:00 and status to idle",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "pause and reset are safe no-ops when idle",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Pomodoro Timer"
+  },
+  {
+    "engine": "hybrid",
+    "i": 2,
+    "prompt": "A unit converter for cooking: cups, tablespoons, and grams of flour and sugar",
+    "green": true,
+    "ms": 7858,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 7391,
+    "tokensIn": 1489,
+    "tokensOut": 4843,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "flour 1 cup converts to 125 g",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "sugar 200 g converts to 1 cup",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "tablespoon to teaspoon ratio is 3",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "table lists all four units",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "empty input shows error and no result",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "negative input is rejected",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Kitchen Scale — Cooking Unit Converter"
+  }
+]

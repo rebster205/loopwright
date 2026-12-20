@@ -1,0 +1,868 @@
+[
+  {
+    "engine": "hybrid",
+    "i": 0,
+    "prompt": "A bill splitter with tip buttons that never shows NaN",
+    "green": true,
+    "ms": 10901,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 10157,
+    "tokensIn": 2023,
+    "tokensOut": 6894,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "all contract elements exist",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "basic split computes tip, total, and per-person correctly",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "tip preset button selects percentage and updates outputs",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "empty and zero inputs never show NaN, Infinity, or undefined",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "negative bill is flagged invalid and people count clamps to at least 1",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "reset restores defaults and status returns to ready",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "TipSplit — Bill Splitter Without NaN"
+  },
+  {
+    "engine": "hybrid",
+    "i": 1,
+    "prompt": "A pomodoro timer with start, pause, reset and a session counter",
+    "green": true,
+    "ms": 9044,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 5942,
+    "tokensIn": 1461,
+    "tokensOut": 3909,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "initial state shows 25:00, idle status, and zero sessions",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "start sets status to running and pause sets it to paused",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "reset restores full duration and idle status",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "tiny duration completes, sets done status, and increments sessions",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "invalid minutes input falls back to 25:00 and outputs never show NaN/Infinity/undefined",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Pomodoro Timer"
+  },
+  {
+    "engine": "hybrid",
+    "i": 2,
+    "prompt": "A unit converter for cooking: cups, tablespoons, and grams of flour and sugar",
+    "green": true,
+    "ms": 7693,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 7187,
+    "tokensIn": 1841,
+    "tokensOut": 5170,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "default conversion flour 1 cup to grams",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "sugar 2 cups to grams",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "grams to tablespoons for flour",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "swap button reverses units",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "invalid input shows dash and invalid status",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "density note and reference table reflect ingredient",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Kitchen Scale — Cooking Unit Converter"
+  },
+  {
+    "engine": "hybrid",
+    "i": 3,
+    "prompt": "A password strength meter that explains exactly what to fix",
+    "green": true,
+    "ms": 15680,
+    "fixes": 1,
+    "calls": 3,
+    "modelMs": 14680,
+    "tokensIn": 6295,
+    "tokensOut": 9741,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "empty password shows zero score, Very weak, and all rules unmet",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "strong password scores high, labeled Strong, all rules met, no suggestions",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "weak password lists specific unmet rules and suggestions",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "meter fill width matches score percentage",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "outputs never show NaN, Infinity, or undefined",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "visibility toggle switches input type and entropy shows bits",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Password Strength Meter"
+  },
+  {
+    "engine": "hybrid",
+    "i": 4,
+    "prompt": "A habit tracker grid for 7 habits over 30 days with streak counts",
+    "green": true,
+    "ms": 8919,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 8662,
+    "tokensIn": 1403,
+    "tokensOut": 5828,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "grid renders 7 habits and 30 day cells each",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "checking a cell increments total checks and streak",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "adding a habit increases habit count to 8",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "reset clears all checks and sets status to reset",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "outputs never show NaN or undefined",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Habit Grid — 7 Habits × 30 Days"
+  },
+  {
+    "engine": "hybrid",
+    "i": 5,
+    "prompt": "A loan payment calculator with amortization table for the first 12 months",
+    "green": true,
+    "ms": 10161,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 9539,
+    "tokensIn": 2033,
+    "tokensOut": 5040,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "elements exist",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "computes correct payment and totals for a standard loan",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "amortization table has 12 rows with correct first-month interest and decreasing balance",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "zero interest rate edge case",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "invalid input shows error status and clears outputs",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "outputs never show NaN, Infinity, or undefined",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Loan Payment Calculator"
+  },
+  {
+    "engine": "hybrid",
+    "i": 6,
+    "prompt": "A todo list with add, complete, delete, filter (all/active/done) and a remaining count",
+    "green": false,
+    "ms": 33784,
+    "fixes": 3,
+    "calls": 5,
+    "modelMs": 30248,
+    "tokensIn": 13558,
+    "tokensOut": 16478,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "add tasks and ignore blank input",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "remaining count updates on add and complete",
+        "pass": false,
+        "why": "returned false"
+      },
+      {
+        "name": "filters show correct subsets",
+        "pass": false,
+        "why": "returned false"
+      },
+      {
+        "name": "delete removes task and updates count",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "empty state message toggles",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Todo List"
+  },
+  {
+    "engine": "hybrid",
+    "i": 7,
+    "prompt": "A BMI calculator that switches between metric and imperial units",
+    "green": true,
+    "ms": 16252,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 15562,
+    "tokensIn": 2022,
+    "tokensOut": 6458,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "metric calculation and category",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "switching to imperial shows imperial fields and computes BMI",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "healthy range reflects active unit system",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "empty and zero inputs show dashes and error, never NaN",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "obese category for high BMI",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "BMI Calculator — Metric & Imperial"
+  },
+  {
+    "engine": "hybrid",
+    "i": 8,
+    "prompt": "A countdown to a date the user picks, showing days, hours, minutes",
+    "green": true,
+    "ms": 16344,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 13906,
+    "tokensIn": 1849,
+    "tokensOut": 4740,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "initial state is idle with zeroed counters",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "starting with a future date shows running status and correct days/hours/minutes",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "empty date input does not start the countdown",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "past date is rejected and does not start",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "countdown reaching zero shows done status and Time is up message",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "outputs never show NaN, Infinity, or undefined",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Date Countdown"
+  },
+  {
+    "engine": "hybrid",
+    "i": 9,
+    "prompt": "A markdown-lite previewer: bold, italics, headings and bullet lists",
+    "green": true,
+    "ms": 16326,
+    "fixes": 1,
+    "calls": 3,
+    "modelMs": 15250,
+    "tokensIn": 6391,
+    "tokensOut": 8748,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "headings render to h1-h3",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "bold and italics render as strong and em",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "bullet list groups into one ul with li items",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "raw HTML is escaped, not executed",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "counters and status update, empty state handled",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "sample button loads content and renders it",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Markdown-Lite Previewer"
+  },
+  {
+    "engine": "hybrid",
+    "i": 10,
+    "prompt": "A dice roller for 1-6 dice of any common type (d4-d20) with a total and roll history",
+    "green": true,
+    "ms": 10951,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 10518,
+    "tokensIn": 1883,
+    "tokensOut": 6701,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "initial state has empty results, dash total, zero history",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "rolling 3d6 produces 3 in-range results and a matching total",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "d20 roll stays within 1-20 and history records it",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "history count increments and newest entry appears first",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "invalid count is rejected with an error and no roll added",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "clear resets results, total, history and count",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Polyhedral Dice Roller"
+  },
+  {
+    "engine": "hybrid",
+    "i": 11,
+    "prompt": "A grade calculator: add assignments with weights and scores, show the weighted average and letter grade",
+    "green": false,
+    "ms": 34027,
+    "fixes": 3,
+    "calls": 5,
+    "modelMs": 32421,
+    "tokensIn": 13619,
+    "tokensOut": 17609,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "initial empty state shows placeholders",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "adding assignments computes weighted average and letter",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "invalid input shows error and is not added",
+        "pass": false,
+        "why": "returned false"
+      },
+      {
+        "name": "removing an assignment updates average",
+        "pass": false,
+        "why": "returned false"
+      },
+      {
+        "name": "clear resets to empty state",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "outputs never show NaN or undefined",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Grade Calculator"
+  },
+  {
+    "engine": "hybrid",
+    "i": 12,
+    "prompt": "A random team picker: paste names, choose number of teams, get balanced teams",
+    "green": true,
+    "ms": 8346,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 7786,
+    "tokensIn": 1825,
+    "tokensOut": 5346,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "initial state is idle and core elements exist",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "empty input shows error status and no teams",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "invalid team count shows error status",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "balanced teams are produced with correct sizes and all names present",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "summary reports counts and no output contains NaN or undefined",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "clear resets input, teams and status",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Balanced Team Picker"
+  },
+  {
+    "engine": "hybrid",
+    "i": 13,
+    "prompt": "A color contrast checker that shows the WCAG ratio and AA/AAA pass or fail",
+    "green": true,
+    "ms": 10718,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 10240,
+    "tokensIn": 1949,
+    "tokensOut": 6442,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "black on white is 21:1 and passes everything",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "mid gray on white fails AA normal but passes AA large",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "identical colors give 1.00:1 and fail all",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "swap button reverses colors and keeps ratio",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "invalid color shows error and no NaN in outputs",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "preview reflects chosen colors",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Contrast Checker"
+  },
+  {
+    "engine": "hybrid",
+    "i": 14,
+    "prompt": "A tip-of-the-tongue word guesser game: guess a hidden 5-letter word with per-letter feedback",
+    "green": true,
+    "ms": 10685,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 10162,
+    "tokensIn": 1692,
+    "tokensOut": 6356,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "initial UI exists with 6 tries",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "invalid guess is rejected without consuming a try",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "valid guess renders 5 tiles and decrements tries",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "feedback colours are valid and never NaN/undefined",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "on-screen keyboard has 26 letters and submits via Enter",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "new game resets board and tries",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Tongue-Tied — 5-Letter Word Guesser"
+  },
+  {
+    "engine": "hybrid",
+    "i": 15,
+    "prompt": "A JSON formatter and validator that shows the line of the first error",
+    "green": true,
+    "ms": 8752,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 8206,
+    "tokensIn": 1592,
+    "tokensOut": 5066,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "formats valid JSON and reports valid status",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "reports line number of first error",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "empty input is handled without NaN or undefined",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "stats count values correctly",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "clear resets everything",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "JSON Formatter & Validator"
+  },
+  {
+    "engine": "hybrid",
+    "i": 16,
+    "prompt": "A recipe scaler: enter ingredients with amounts and scale by servings",
+    "green": true,
+    "ms": 10002,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 9521,
+    "tokensIn": 1751,
+    "tokensOut": 5846,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "adds an ingredient and shows it in both lists",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "scales amounts when target servings change",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "scale factor formats with up to 2 decimals",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "invalid servings shows invalid servings status and no NaN",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "empty ingredient list shows no ingredients status",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "reset clears ingredients and restores defaults",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Recipe Scaler"
+  },
+  {
+    "engine": "hybrid",
+    "i": 17,
+    "prompt": "A stopwatch with lap times, fastest and slowest lap highlighted",
+    "green": true,
+    "ms": 24358,
+    "fixes": 1,
+    "calls": 3,
+    "modelMs": 20909,
+    "tokensIn": 8329,
+    "tokensOut": 13736,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "initial state is idle with zeroed display and disabled lap button",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "start runs the stopwatch and advances the display",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "laps record splits and totals, and fastest/slowest are highlighted",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "reset clears time, laps, and highlights",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "single lap is not marked both fastest and slowest",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Lapwright Stopwatch"
+  },
+  {
+    "engine": "hybrid",
+    "i": 18,
+    "prompt": "A savings goal tracker: goal, deposits list, progress bar and months to goal at current rate",
+    "green": false,
+    "error": "page.waitForFunction: Timeout 300000ms exceeded."
+  },
+  {
+    "engine": "hybrid",
+    "i": 19,
+    "prompt": "A time zone meeting planner for three cities showing overlapping working hours",
+    "green": false,
+    "error": "Your Nexus plan's rolling 5-hour usage cap has been reached. It resets on December 20, 2026 at 10:38 PM UTC. Convert to paid Pro to keep going now: https://nexus.fireworks.ai/settings/billing"
+  }
+]

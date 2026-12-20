@@ -1,0 +1,144 @@
+[
+  {
+    "engine": "hybrid",
+    "i": 0,
+    "prompt": "A bill splitter with tip buttons that never shows NaN",
+    "green": true,
+    "ms": 6624,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 6219,
+    "tokensIn": 1736,
+    "tokensOut": 4171,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "all contract elements exist",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "preset tip button computes tip, total, and per-person correctly",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "custom tip overrides presets and updates activeTip label",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "empty and zero inputs never show NaN, Infinity, or undefined",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "reset restores defaults and active tip label",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "TipSplit — Bill Splitter That Never Shows NaN"
+  },
+  {
+    "engine": "hybrid",
+    "i": 1,
+    "prompt": "A pomodoro timer with start, pause, reset and a session counter",
+    "green": true,
+    "ms": 7728,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 5598,
+    "tokensIn": 1651,
+    "tokensOut": 3688,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "initial render shows 25:00, idle status, and zero sessions",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "start sets status to running and pause sets it to paused",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "reset restores the configured duration and idle status",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "a tiny duration completes, sets status done, and increments sessions",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "reset sessions clears the counter back to zero",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "invalid duration input never renders NaN or Infinity",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Pomodoro Timer"
+  },
+  {
+    "engine": "hybrid",
+    "i": 2,
+    "prompt": "A unit converter for cooking: cups, tablespoons, and grams of flour and sugar",
+    "green": true,
+    "ms": 16500,
+    "fixes": 1,
+    "calls": 3,
+    "modelMs": 15522,
+    "tokensIn": 6777,
+    "tokensOut": 10515,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "kimi-k3p1-pro-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "default conversion renders flour cup to grams",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "changing ingredient to sugar updates density",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "tablespoons to grams for flour",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "swap button reverses units and recomputes",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "empty and negative input are flagged invalid without NaN",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "cheat sheet lists all three ingredients with gram values",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "Kitchen Scale — Cooking Unit Converter"
+  }
+]
