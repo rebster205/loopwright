@@ -11,6 +11,7 @@ const W = 1280, H = 800;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 await mkdir(outDir, { recursive: true });
+await mkdir(new URL("../docs/", import.meta.url).pathname, { recursive: true });
 const browser = await chromium.launch({ headless: false });
 const ctx = await browser.newContext({ viewport: { width: W, height: H }, recordVideo: { dir: outDir, size: { width: W, height: H } } });
 const page = await ctx.newPage();
@@ -45,6 +46,8 @@ await caption("Build: \"A bill splitter with tip buttons that never shows NaN\""
 await page.click("#buildBtn");
 await caption("Plan goes to model \"auto\". The timeline shows which model Nexus picked.", 0);
 await idle("#buildBtn");
+await caption("", 300);
+await page.screenshot({ path: new URL("../docs/timeline.png", import.meta.url).pathname });
 await caption("Each step shows its served model, latency and tokens. Tests ran in a sandbox.", 5000);
 await tab("checks");
 await caption("Checks were written by the planner before any code existed, and they all pass.", 5000);
@@ -79,6 +82,8 @@ await caption("Same prompt on the Standard baseline model for comparison.", 2500
 await page.click("#buildBtn");
 await idle("#buildBtn");
 await page.locator("#scoreboard").scrollIntoViewIfNeeded();
+await caption("", 300);
+await page.screenshot({ path: new URL("../docs/runs.png", import.meta.url).pathname });
 await caption("The Runs table compares time-to-green, model calls, fixes and models used.", 6000);
 
 // 5. Close
