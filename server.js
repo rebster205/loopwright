@@ -61,8 +61,9 @@ async function callNexus({ messages, model, step, max_tokens, temperature }) {
     body: JSON.stringify({
       model: model || DEFAULT_MODEL,
       messages,
-      max_tokens: max_tokens || 8000,
+      max_tokens: max_tokens || 12000,
       temperature: temperature ?? 0.3,
+      reasoning_effort: process.env.LOOPWRIGHT_REASONING_EFFORT || "none",
     }),
   });
   const ms = Math.round(performance.now() - started);
