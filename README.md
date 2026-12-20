@@ -25,7 +25,11 @@ Loopwright makes that loop visible and puts it in anyone's hands. It doesn't nee
 
 * **Nexus Auto beat our own hand-routed Hybrid.** Hybrid was the original design (Auto plans, a fixed Ultra-fast model loops). Letting Nexus Auto pick the model for every turn was more reliable and faster, so it is now the default. Hybrid stays in the engine menu.
 * Against the Standard baseline, Nexus Auto passed 2 more apps, reached a working app **2.5× faster** (median 5.9s vs 15.0s) and produced output about **5× faster**.
-* "First-try pass" means green with no fix round. "Time to a working app" is the median over green runs, from pressing Build to all checks passing.
+* How to read the metrics:
+  * **Pass rate:** runs where every check passed within 3 fix rounds.
+  * **First-try pass:** runs that passed with no fix round.
+  * **Median time to a working app:** median over the passing runs only, from pressing Build to all checks passing (model time plus testing).
+  * **Median output tok/s:** median over all runs that made model calls, of output tokens divided by total model time in that run.
 * Raw results: [Nexus Auto, Standard and first Hybrid run](bench/results/2026-12-20T18-07-56-508Z.md) ([JSON](bench/results/2026-12-20T18-07-56-508Z.json)) and [tuned Hybrid run](bench/results/2026-12-20T18-30-18-873Z.md) ([JSON](bench/results/2026-12-20T18-30-18-873Z.json)). Earlier tuning runs are in the same folder.
 * Honest notes: the Nexus Auto and Standard rows come from the run before the Hybrid tuning commits; the tuned Hybrid row comes from the run after them. The tuning was done by looking at failures on these same 20 prompts, so this is not a strictly held-out set. In the tuned Hybrid run, 1 prompt failed because the free Nexus plan hit its 5-hour usage cap and 1 timed out; both count as failures.
 
@@ -140,7 +144,10 @@ Unit tests: `npm test`.
 
 ## Limits
 
+* Each prompt ran once per engine, so small differences (one or two apps) are within run-to-run noise. The 2.5× time gap is the clearer signal.
+* "Pass" means passing the checks that Loopwright's own planner wrote for that app. Checks cover behavior the planner thought of. They raise confidence, but they don't prove the app is correct.
+* The prompts were also used to find and fix failures during development, so they are not a strictly held-out test set.
 * Apps are single-file HTML/CSS/JS with no network access, by design. That's what makes them testable in a sandbox and shareable as one file.
-* Checks cover behavior the planner thought of. They raise confidence, but they don't prove the app is correct.
+* The benchmark needs Playwright (a dev dependency, installed by `npm install`); the app itself has no runtime dependencies.
 
 MIT licensed.
