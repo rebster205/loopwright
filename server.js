@@ -49,7 +49,7 @@ async function readBody(req, limit = 2_000_000) {
   return JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}");
 }
 
-async function callNexus({ messages, model, step, max_tokens, temperature }) {
+async function callNexus({ messages, model, step, max_tokens, temperature, reasoning_effort }) {
   const started = performance.now();
   if (MODE === "demo") {
     const r = await mockReply({ messages, step, model });
@@ -63,7 +63,7 @@ async function callNexus({ messages, model, step, max_tokens, temperature }) {
       messages,
       max_tokens: max_tokens || 12000,
       temperature: temperature ?? 0.3,
-      reasoning_effort: process.env.LOOPWRIGHT_REASONING_EFFORT || "none",
+      reasoning_effort: reasoning_effort || process.env.LOOPWRIGHT_REASONING_EFFORT || "none",
     }),
   });
   const ms = Math.round(performance.now() - started);
