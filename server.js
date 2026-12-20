@@ -60,7 +60,12 @@ async function callNexus({ messages, model, step, max_tokens, temperature, reaso
     try {
       resp = await fetch(`${BASE}/chat/completions`, {
         method: "POST",
-        headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
+        headers: {
+          Authorization: `Bearer ${KEY}`,
+          "Content-Type": "application/json",
+          // Keep Nexus Auto on Fireworks-hosted open-weight models (same filter as `nexus auto --providers fireworks`).
+          "x-nexus-providers": process.env.LOOPWRIGHT_NEXUS_PROVIDERS || "fireworks",
+        },
         body: JSON.stringify({
           model: model || DEFAULT_MODEL,
           messages,

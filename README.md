@@ -35,7 +35,7 @@ Loopwright makes that loop visible and puts it in anyone's hands. It doesn't nee
 
 ## How Nexus is used
 
-**1. In the product.** Every model call goes to the Fireworks OpenAI-compatible API with `model: "auto"` (Nexus Auto). Nexus picks the model for each turn, and the response's `model` field names the model that actually served it. Loopwright shows that on every step of the timeline (for example `auto → deepseek-v4p1-flash-1214-ultrafast`), with its latency and tokens, and the Runs table lists the models each run used.
+**1. In the product.** Every model call goes to the Fireworks OpenAI-compatible API with `model: "auto"` (Nexus Auto) and the header `x-nexus-providers: fireworks`, which keeps routing on open-weight models. Nexus picks the model for each turn, and the response's `model` field names the model that actually served it. Loopwright shows that on every step of the timeline (for example `auto → deepseek-v4p1-flash-1214-ultrafast`), with its latency and tokens, and the Runs table lists the models each run used.
 
 **2. In development.** After Nexus was set up, the coding work ran through an OpenCode agent connected to Nexus Auto, with routing limited to Fireworks-hosted open-weight models:
 
@@ -117,6 +117,7 @@ Optional environment variables:
 | `LOOPWRIGHT_ULTRA_MODEL` | `accounts/fireworks/routers/kimi-k3p1-pro-ultrafast` | Ultra-fast model for the Hybrid and Ultra-fast engines |
 | `LOOPWRIGHT_STANDARD_MODEL` | `glm-latest` | Baseline for comparison runs |
 | `LOOPWRIGHT_REASONING_EFFORT` | `none` | Reasoning effort for calls that don't set their own |
+| `LOOPWRIGHT_NEXUS_PROVIDERS` | `fireworks` | Sent as `x-nexus-providers`, so Nexus Auto only routes to Fireworks-hosted open-weight models |
 | `FIREWORKS_BASE` | `https://api.fireworks.ai/inference/v1` | OpenAI-compatible base URL |
 | `PORT` | `8787` | |
 
