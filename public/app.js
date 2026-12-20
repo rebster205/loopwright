@@ -28,12 +28,15 @@ Rules for checks:
 - Use only ids from "contract". To type into an input: set .value then dispatchEvent(new Event('input',{bubbles:true})). Await ~50ms with a Promise before reading results.
 - Async checks must be an async IIFE: (async()=>{ ... return bool })()
 - Test real behaviour (computed outputs, state changes, edge cases like empty or zero input), not just that elements exist. At most one existence check.
-- No network, no timers longer than 500ms, no alert/confirm/prompt.`;
+- To assert outputs never show NaN/Infinity/undefined, read the specific output elements' textContent, NOT document.body.innerText (headings or labels may legitimately contain the word NaN).
+- When a check asserts a status label or text format, use the exact values defined in "contract"; define them there explicitly (e.g. "values: idle, running, paused, done") instead of inventing labels in checks.
+- Timing checks must be feasible: allow up to 1500ms waits. Do not require a default MM:SS countdown to visibly change in under 1 second (it may round up while running). To test completion, set a tiny duration and wait longer than that duration (e.g. 0.01 minutes, then wait 1200ms). Never wait more than 2000ms in one check.
+- No network, no alert/confirm/prompt.`;
 
 const BUILD_SYS = `You are the builder inside Loopwright. Write the complete app as ONE self-contained HTML file in a single \`\`\`html block.
 Rules: no external scripts, fonts, images or network calls; inline CSS and JS; use exactly the element ids in the contract; it must pass every check; polished, modern, accessible UI that fits any viewport; no alert/confirm/prompt. Output only the code block.`;
 
-const FIX_SYS = `You are the fixer inside Loopwright. Automated checks failed on the app below. Find the root cause and return the COMPLETE corrected HTML file in one \`\`\`html block, preceded by one short sentence naming the bug. Keep everything that already works. Do not weaken or work around the checks; fix the app.`;
+const FIX_SYS = `You are the fixer inside Loopwright. Automated checks failed on the app below. Find the root cause and return the COMPLETE corrected HTML file in one \`\`\`html block, preceded by one short sentence naming the bug. Keep everything that already works. Do not weaken or work around the checks; fix the app. Make the app satisfy each failing check literally: emit the exact status labels and number formats the check expects, keep the forbidden words out of the elements it inspects, and make timers reach the expected state within the check's wait.`;
 
 const CHANGE_SYS = `You are the builder inside Loopwright, applying a user's change request to an existing app.
 Return two blocks, in order:
@@ -47,7 +50,7 @@ async function chat(step, messages) {
   const res = await fetch("/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ step, model, messages, max_tokens: step === "plan" ? 2500 : 12000 }),
+    body: JSON.stringify({ step, model, messages, max_tokens: step === "plan" ? 8000 : 16000 }),
   });
   const data = await res.json();
   if (!res.ok) {
