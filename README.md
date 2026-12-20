@@ -65,7 +65,7 @@ The generated `opencode.json` (key redacted, kept out of git):
 }
 ```
 
-The agent started the server live, ran the benchmark, read the failures and made these fixes (see the git history): no hidden reasoning tokens on loop calls and larger token budgets (`8e2b090`), stricter planner rules for checks (`ff838b2`), tolerant JSON parsing with one plan retry (`a76516f`), low reasoning effort for the fixer (`9594211`), and one retry on network or 5xx errors (`c6212cc`).
+The agent started the server live, ran the benchmark, read the failures and made these fixes (see the git history): no hidden reasoning tokens on loop calls and larger token budgets (`8e2b090`), stricter planner rules for checks (`ff838b2`), tolerant JSON parsing with one plan retry (`a76516f`), low reasoning effort for the fixer on fixed loop models such as Ultra-fast (`9594211`, later limited to non-Auto engines in `17d8170`), and one retry on network or 5xx errors (`c6212cc`).
 
 ## How it works
 
