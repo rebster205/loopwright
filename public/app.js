@@ -1,7 +1,7 @@
 // Loopwright client: runs the plan -> build -> test -> fix loop.
 // Model calls go through /api/chat (Fireworks Nexus). Tests run locally in a sandboxed iframe.
 
-import { fenced, shortModel, withHarness } from "./lib.js";
+import { fenced, parseJsonLoose, shortModel, withHarness } from "./lib.js";
 
 const $ = (s) => document.querySelector(s);
 const MAX_FIXES = 3;
@@ -110,11 +110,22 @@ async function build() {
   $("#checks").innerHTML = "";
   setBusy(true);
   try {
-    const planText = await chat("plan", [
+    const planMessages = [
       { role: "system", content: PLAN_SYS },
       { role: "user", content: prompt },
-    ]);
-    const plan = JSON.parse(fenced(planText, "json"));
+    ];
+    const planText = await chat("plan", planMessages);
+    let plan;
+    try {
+      plan = parseJsonLoose(fenced(planText, "json"));
+    } catch (e) {
+      const retryText = await chat("plan", [
+        ...planMessages,
+        { role: "assistant", content: planText },
+        { role: "user", content: `Your reply was not valid JSON (${e.message}). Return ONLY the corrected plan as one \`\`\`json block.` },
+      ]);
+      plan = parseJsonLoose(fenced(retryText, "json"));
+    }
     state.plan = plan;
     state.checks = (plan.checks || []).filter((c) => c && c.js);
     renderChecks();
@@ -193,7 +204,7 @@ async function applyChange() {
     ]);
     const j = fenced(text, "json");
     try {
-      const add = (JSON.parse(j || "{}").checks || []).filter((c) => c && c.js);
+      const add = (parseJsonLoose(j || "{}").checks || []).filter((c) => c && c.js);
       state.checks.push(...add);
     } catch { /* keep existing checks */ }
     const html = fenced(text, "html");

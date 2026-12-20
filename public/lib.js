@@ -24,6 +24,56 @@ export function fenced(text, lang) {
   return null;
 }
 
+export function parseJsonLoose(text) {
+  if (text == null) throw new SyntaxError("no JSON to parse");
+  const s = String(text).replace(/^\uFEFF/, "");
+  let noComments = "";
+  let inStr = false, esc = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i], n = s[i + 1];
+    if (inStr) {
+      noComments += c;
+      if (esc) esc = false;
+      else if (c === "\\") esc = true;
+      else if (c === '"') inStr = false;
+      continue;
+    }
+    if (c === '"') { inStr = true; noComments += c; continue; }
+    if (c === "/" && n === "/") {
+      while (i < s.length && s[i] !== "\n") i++;
+      if (i < s.length) noComments += "\n";
+      continue;
+    }
+    if (c === "/" && n === "*") {
+      i += 2;
+      while (i < s.length && !(s[i] === "*" && s[i + 1] === "/")) i++;
+      i++;
+      continue;
+    }
+    noComments += c;
+  }
+  let out = "";
+  inStr = false; esc = false;
+  for (let i = 0; i < noComments.length; i++) {
+    const c = noComments[i];
+    if (inStr) {
+      out += c;
+      if (esc) esc = false;
+      else if (c === "\\") esc = true;
+      else if (c === '"') inStr = false;
+      continue;
+    }
+    if (c === '"') { inStr = true; out += c; continue; }
+    if (c === ",") {
+      let j = i + 1;
+      while (j < noComments.length && /\s/.test(noComments[j])) j++;
+      if (noComments[j] === "}" || noComments[j] === "]") continue;
+    }
+    out += c;
+  }
+  return JSON.parse(out);
+}
+
 export function shortModel(m) {
   return String(m || "").replace(/^accounts\/fireworks\/(models|routers)\//, "");
 }
