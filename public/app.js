@@ -47,12 +47,29 @@ Return two blocks, in order:
 async function chat(step, messages) {
   const model = ENGINES[state.engine].models[step === "plan" ? "plan" : "loop"];
   const li = addStep(step, "running", model === "auto" ? "Nexus Auto choosing…" : shortModel(model));
-  const res = await fetch("/api/chat", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ step, model, messages, max_tokens: step === "plan" ? 8000 : 16000, reasoning_effort: step === "fix" ? "low" : undefined }),
-  });
-  const data = await res.json();
+  let res, data;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ step, model, messages, max_tokens: step === "plan" ? 8000 : 16000, reasoning_effort: step === "fix" ? "low" : undefined }),
+      });
+      data = await res.json().catch(() => ({}));
+    } catch (e) {
+      if (attempt === 0) {
+        await new Promise((r) => setTimeout(r, 300));
+        continue;
+      }
+      finishStep(li, { status: "bad", note: String(e.message || e) });
+      throw e;
+    }
+    if (!res.ok && res.status >= 500 && attempt === 0) {
+      await new Promise((r) => setTimeout(r, 300));
+      continue;
+    }
+    break;
+  }
   if (!res.ok) {
     finishStep(li, { status: "bad", note: data.error || "request failed" });
     throw new Error(data.error || "request failed");

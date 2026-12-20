@@ -55,33 +55,47 @@ async function callNexus({ messages, model, step, max_tokens, temperature, reaso
     const r = await mockReply({ messages, step, model });
     return { ...r, ms: Math.round(performance.now() - started), mode: "demo" };
   }
-  const resp = await fetch(`${BASE}/chat/completions`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: model || DEFAULT_MODEL,
-      messages,
-      max_tokens: max_tokens || 12000,
-      temperature: temperature ?? 0.3,
-      reasoning_effort: reasoning_effort || process.env.LOOPWRIGHT_REASONING_EFFORT || "none",
-    }),
-  });
-  const ms = Math.round(performance.now() - started);
-  const data = await resp.json().catch(() => ({}));
-  if (!resp.ok) {
-    const msg = data?.error?.message || data?.message || `HTTP ${resp.status}`;
-    const err = new Error(msg);
-    err.status = resp.status;
-    throw err;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let resp;
+    try {
+      resp = await fetch(`${BASE}/chat/completions`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: model || DEFAULT_MODEL,
+          messages,
+          max_tokens: max_tokens || 12000,
+          temperature: temperature ?? 0.3,
+          reasoning_effort: reasoning_effort || process.env.LOOPWRIGHT_REASONING_EFFORT || "none",
+        }),
+      });
+    } catch (e) {
+      if (attempt === 0) {
+        await new Promise((r) => setTimeout(r, 400));
+        continue;
+      }
+      throw e;
+    }
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      if (resp.status >= 500 && attempt === 0) {
+        await new Promise((r) => setTimeout(r, 400));
+        continue;
+      }
+      const msg = data?.error?.message || data?.message || `HTTP ${resp.status}`;
+      const err = new Error(msg);
+      err.status = resp.status;
+      throw err;
+    }
+    return {
+      content: data.choices?.[0]?.message?.content ?? "",
+      // With Nexus Auto, `model` names the model that actually served this turn.
+      servedModel: data.model || model || DEFAULT_MODEL,
+      usage: data.usage || {},
+      ms: Math.round(performance.now() - started),
+      mode: "live",
+    };
   }
-  return {
-    content: data.choices?.[0]?.message?.content ?? "",
-    // With Nexus Auto, `model` names the model that actually served this turn.
-    servedModel: data.model || model || DEFAULT_MODEL,
-    usage: data.usage || {},
-    ms,
-    mode: "live",
-  };
 }
 
 const server = http.createServer(async (req, res) => {
