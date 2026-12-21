@@ -1,0 +1,50 @@
+[
+  {
+    "engine": "auto",
+    "i": 0,
+    "prompt": "A bill splitter with tip buttons that never shows NaN",
+    "green": true,
+    "ms": 5304,
+    "fixes": 0,
+    "calls": 2,
+    "modelMs": 4922,
+    "tokensIn": 1962,
+    "tokensOut": 6083,
+    "models": [
+      "deepseek-v4p1-flash-1214-ultrafast"
+    ],
+    "checks": [
+      {
+        "name": "all contract elements exist",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "preset tip button computes tip, total, and per-person correctly",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "custom tip overrides preset and recalculates",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "empty and zero inputs never show NaN, Infinity, or undefined",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "zero people is treated as invalid, not a division by zero",
+        "pass": true,
+        "why": ""
+      },
+      {
+        "name": "reset restores defaults and idle status",
+        "pass": true,
+        "why": ""
+      }
+    ],
+    "title": "TipSplit — Bill Splitter That Never Shows NaN"
+  }
+]
